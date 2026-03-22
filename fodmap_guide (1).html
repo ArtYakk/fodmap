@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Low FODMAP — шпаргалка для магазина</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Golos+Text:wght@400;500;600&display=swap');
+
+  :root {
+    --green: #2d8a4e;
+    --green-light: #e8f5ed;
+    --red: #c0392b;
+    --red-light: #fdecea;
+    --yellow: #d4890a;
+    --yellow-light: #fef7e6;
+    --bg: #f7f5f0;
+    --text: #1a1a1a;
+    --card: #ffffff;
+    --border: #e0dbd0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Golos Text', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 24px 16px 48px;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  header h1 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(20px, 5vw, 32px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    color: var(--text);
+  }
+
+  header h1 span {
+    color: var(--green);
+  }
+
+  header p {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #666;
+    font-weight: 500;
+  }
+
+  .legend {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .dot.green { background: var(--green); }
+  .dot.yellow { background: var(--yellow); }
+  .dot.red { background: var(--red); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    border: 1.5px solid var(--border);
+    overflow: hidden;
+  }
+
+  .card-header {
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .card-icon {
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .card-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: var(--text);
+  }
+
+  .section {
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section:last-child { border-bottom: none; }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .section-label.can { color: var(--green); }
+  .section-label.careful { color: var(--yellow); }
+  .section-label.no { color: var(--red); }
+
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .section-label.can::before { background: var(--green); }
+  .section-label.careful::before { background: var(--yellow); }
+  .section-label.no::before { background: var(--red); }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .tag {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+    line-height: 1.5;
+  }
+
+  .tag.can {
+    background: var(--green-light);
+    color: #1a6035;
+  }
+
+  .tag.careful {
+    background: var(--yellow-light);
+    color: #8a5a00;
+  }
+
+  .tag.no {
+    background: var(--red-light);
+    color: #8a1a10;
+  }
+
+  .warning-box {
+    background: #fff8e1;
+    border: 1.5px solid #f0c040;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 0 auto 24px;
+    max-width: 1100px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #5a4000;
+  }
+
+  .warning-box strong {
+    font-weight: 700;
+    color: #3a2a00;
+  }
+
+  @media print {
+    body { background: white; padding: 8px; }
+    .grid { gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Low FODMAP<br><span>шпаргалка для магазина</span></h1>
+</header>
+
+<div class="legend">
+  <div class="legend-item"><div class="dot green"></div> Можно свободно</div>
+  <div class="legend-item"><div class="dot yellow"></div> С осторожностью / малыми порциями</div>
+  <div class="legend-item"><div class="dot red"></div> Убрать</div>
+</div>
+
+<div class="warning-box">
+  ⚠️ <strong>Главное правило:</strong> читай состав на этикетке. Лук, чеснок, инулин, цикорий, фруктоза, сорбитол — видишь в составе → кладёшь обратно.
+</div>
+
+<div class="grid">
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">🥩</div>
+      <div class="card-title">Мясо и рыба</div>
+    </div>
+    <div class="section">
+      <div class="section-label can">Можно</div>
+      <div class="tags">
+        <span class="tag can">Говядина</span>
+        <span class="tag can">Курица</span>
+        <span class="tag can">Индейка</span>
+        <span class="tag can">Свинина</span>
+        <span class="tag can">Кролик</span>
+        <span class="tag can">Лосось</span>
+        <span class="tag can">Треска</span>
+        <span class="tag can">Тунец</span>
+        <span class="tag can">Креветки</span>
+        <span class="tag can">Яйца</span>
+        <span class="tag can">Бекон (без лука)</span>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label no">Убрать</div>
+      <div class="tags">
+        <span class="tag no">Колбасы / сосиски</span>
+        <span class="tag no">Маринованное мясо (магазинное)</span>
+        <span class="tag no">Котлеты в панировке</span>
+        <span class="tag no">Мясные консервы с соусом</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">🥛</div>
+      <div class="card-title">Молочные продукты</div>
+    </div>
+    <div class="section">
+      <div class="section-label can">Можно</div>
+      <div class="tags">
+        <span class="tag can">Безлактозное молоко ✓</span>
+        <span class="tag can">Твёрдые сыры (чеддер, пармезан, гауда)</span>
+        <span class="tag can">Масло сливочное</span>
+        <span class="tag can">Безлактозный йогурт</span>
+        <span class="tag can">Сливки (небольшое кол-во)</span>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label no">Убрать</div>
+      <div class="tags">
+        <span class="tag no">Обычное молоко</span>
+        <span class="tag no">Обычный йогурт</span>
+        <span class="tag no">Творог (в большом кол-ве)</span>
+        <span class="tag no">Мороженое</span>
+        <span class="tag no">Рикотта, маскарпоне</span>
+        <span class="tag no">Моцарелла, сулугуни</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">🌾</div>
+      <div class="card-title">Крупы и хлеб</div>
+    </div>
+    <div class="section">
+      <div class="section-label can">Можно</div>
+      <div class="tags">
+        <span class="tag can">Белый рис</span>
+        <span class="tag can">Гречка</span>
+        <span class="tag can">Рисовые макароны</span>
+        <span class="tag can">Кукурузная крупа / полента</span>
+        <span class="tag can">Безглютеновый хлеб</span>
+        <span class="tag can">Рисовые хлебцы (без лука)</span>
+        <span class="tag can">Тапиока</span>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label careful">С осторожностью</div>
+      <div class="tags">
+        <span class="tag careful">Овсянка (до 40г, без мюсли)</span>
+        <span class="tag careful">Пшено</span>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label no">Убрать</div>
+      <div class="tags">
+        <span class="tag no">Пшеничный хлеб</span>
+        <span class="tag no">Обычные макароны</span>
+        <span class="tag no">Ржаной хлеб</span>
+        <span class="tag no">Мюсли</span>
+        <span class="tag no">BelVita и вся магазинная выпечка</span>
+        <span class="tag no">Ячмень</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">🥦</div>
+      <div class="card-title">Овощи</div>
+    </div>
+    <div class="section">
+      <div class="section-label can">Можно</div>
+      <div class="tags">
+        <span class="tag can">Морковь</span>
+        <span class="tag can">Картофель</span>
+        <span class="tag can">Кабачок</span>
+        <span class="tag can">Баклажан</span>
+        <span class="tag can">Томаты</span>
+        <span class="tag can">Огурец</span>
+        <span class="tag can">Болгарский перец</span>
+        <span class="tag can">Шпинат</span>
+        <span class="tag can">Салат листовой</span>
+        <span class="tag can">Зелёный лук (только зелёная часть!)</span>
+        <span class="tag can">Имбирь</span>
+        <span class="tag can">Зелёная фасоль стручковая</span>
+        <span class="tag can">Кукуруза консервированная</span>
+        <span class="tag can">Тыква (не все виды)</span>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label careful">С осторожностью</div>
+      <div class="tags">
+        <span class="tag careful">Брокколи (до 75г)</span>
+        <span class="tag careful">Цветная капуста (до 80г)</span>
+        <span class="tag careful">Свёкла (до 2 ломтиков)</span>
+        <span class="tag careful">Сельдерей (до 1 стебля)</span>
+        <span class="tag careful">Авокадо (до ⅛ плода)</span>
+        <span class="tag careful">Грибы (очень малое кол-во)</span>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label no">Убрать</div>
+      <div class="tags">
+        <span class="tag no">Лук репчатый</span>
+        <span class="tag no">Чеснок</span>
+        <span class="tag no">Белокочанная капуста</span>
+        <span class="tag no">Брюссельская капуста</span>
+        <span class="tag no">Спаржа</span>
+        <span class="tag no">Артишок</span>
+        <span class="tag no">Топинамбур</span>
+        <span class="tag no">Лук-порей</span>
+        <span class="tag no">Горох</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">🍎</div>
+      <div class="card-title">Фрукты</div>
+    </div>
+    <div class="section">
+      <div class="section-label can">Можно</div>
+      <div class="tags">
+        <span class="tag can">Банан (спелый)</span>
+        <span class="tag can">Черника</span>
+        <span class="tag can">Клубника</span>
+        <span class="tag can">Малина</span>
+        <span class="tag can">Апельсин</span>
+        <span class="tag can">Мандарин</span>
+        <span class="tag can">Киви</span>
+        <span class="tag can">Виноград</span>
+        <span class="tag can">Ананас</span>
+        <span class="tag can">Дыня (канталупа)</span>
+        <span class="tag can">Лимон / лайм</span>
+        <span class="tag can">Маракуйя</span>
+        <span class="tag can">Папайя</span>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label careful">С осторожностью</div>
+      <div class="tags">
+        <span class="tag careful">Банан недозрелый (резистентный крахмал — полезен)</span>
+        <span class="tag careful">Личи</span>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label no">Убрать</div>
+      <div class="tags">
+        <span class="tag no">Яблоко</span>
+        <span class="tag no">Груша</span>
+        <span class="tag no">Манго</span>
+        <span class="tag no">Персик / нектарин</span>
+        <span class="tag no">Слива / чернослив</span>
+        <span class="tag no">Вишня / черешня</span>
+        <span class="tag no">Арбуз</span>
+        <span class="tag no">Абрикос</span>
+        <span class="tag no">Сухофрукты</span>
+        <span class="tag no">Фруктовые соки</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">🫘</div>
+      <div class="card-title">Бобовые и орехи</div>
+    </div>
+    <div class="section">
+      <div class="section-label can">Можно</div>
+      <div class="tags">
+        <span class="tag can">Грецкий орех (до 10 шт)</span>
+        <span class="tag can">Пекан</span>
+        <span class="tag can">Макадамия</span>
+        <span class="tag can">Кедровый орех</span>
+        <span class="tag can">Тыквенные семечки</span>
+        <span class="tag can">Семена кунжута</span>
+        <span class="tag can">Арахисовая паста (натуральная)</span>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label careful">С осторожностью</div>
+      <div class="tags">
+        <span class="tag careful">Консервированная чечевица (промытая, до 46г)</span>
+        <span class="tag careful">Консервированный нут (промытый, до 42г)</span>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label no">Убрать</div>
+      <div class="tags">
+        <span class="tag no">Фасоль</span>
+        <span class="tag no">Горох</span>
+        <span class="tag no">Соевые бобы</span>
+        <span class="tag no">Хумус (магазинный)</span>
+        <span class="tag no">Кешью</span>
+        <span class="tag no">Фисташки</span>
+        <span class="tag no">Миндаль (более 10 шт)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">🫙</div>
+      <div class="card-title">Масла, соусы, приправы</div>
+    </div>
+    <div class="section">
+      <div class="section-label can">Можно</div>
+      <div class="tags">
+        <span class="tag can">Оливковое масло</span>
+        <span class="tag can">Сливочное масло</span>
+        <span class="tag can">Кокосовое масло</span>
+        <span class="tag can">Соль, перец, большинство специй</span>
+        <span class="tag can">Горчица (без лука в составе)</span>
+        <span class="tag can">Соевый соус (тамари — б/глютена)</span>
+        <span class="tag can">Имбирь, куркума, тимьян, базилик</span>
+        <span class="tag can">Лук-инфузированное масло</span>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label no">Убрать</div>
+      <div class="tags">
+        <span class="tag no">Кетчуп (лук + фруктоза)</span>
+        <span class="tag no">Майонез магазинный</span>
+        <span class="tag no">Соус терияки</span>
+        <span class="tag no">Бульонные кубики</span>
+        <span class="tag no">Приправы с луком/чесноком в составе</span>
+        <span class="tag no">Готовые соусы для пасты</span>
+        <span class="tag no">Мёд / сироп агавы</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">☕</div>
+      <div class="card-title">Напитки</div>
+    </div>
+    <div class="section">
+      <div class="section-label can">Можно</div>
+      <div class="tags">
+        <span class="tag can">Вода</span>
+        <span class="tag can">Чай (без добавок)</span>
+        <span class="tag can">Какао на безлактозном / растительном молоке</span>
+        <span class="tag can">Костный бульон (домашний, без лука)</span>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label careful">С осторожностью</div>
+      <div class="tags">
+        <span class="tag careful">Кофе (после еды, не натощак)</span>
+        <span class="tag careful">Сухое вино (не более бокала)</span>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label no">Убрать</div>
+      <div class="tags">
+        <span class="tag no">Газировка любая</span>
+        <span class="tag no">Фруктовые соки</span>
+        <span class="tag no">Пиво</span>
+        <span class="tag no">Квас</span>
+        <span class="tag no">Чай с добавками (манго, яблоко и т.д.)</span>
+        <span class="tag no">Протеиновые коктейли (с сорбитолом / инулином)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">🍫</div>
+      <div class="card-title">Сладости и перекусы</div>
+    </div>
+    <div class="section">
+      <div class="section-label can">Можно</div>
+      <div class="tags">
+        <span class="tag can">Тёмный шоколад (>70%, до 30г)</span>
+        <span class="tag can">Кленовый сироп (немного)</span>
+        <span class="tag can">Рисовые хлебцы (без лука)</span>
+        <span class="tag can">Попкорн без добавок</span>
+        <span class="tag can">Сахар обычный (умеренно)</span>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label no">Убрать</div>
+      <div class="tags">
+        <span class="tag no">BelVita и вся магазинная выпечка</span>
+        <span class="tag no">Жвачки и леденцы без сахара (сорбитол, ксилит)</span>
+        <span class="tag no">Мёд</span>
+        <span class="tag no">Протеиновые батончики (читай состав)</span>
+        <span class="tag no">Продукты с инулином / цикорием</span>
+        <span class="tag no">Мороженое</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
